@@ -3,6 +3,7 @@ from django.shortcuts import render
 # Create your views here.
 from django.http import HttpResponse
 from django.views.decorators.csrf import ensure_csrf_cookie
+import json
 
 
 def Home(request):
@@ -32,3 +33,33 @@ def save_city(request):
 @ensure_csrf_cookie
 def test_method(request):
     return HttpResponse(f"HTTP method received: {request.method}")
+
+def inspect_body(request):
+    if request.method == "POST":
+        try:
+            data = json.loads(request.body)
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            return HttpResponse("Invalid JSON data", status=400)
+
+        if not isinstance(data, dict):
+            return HttpResponse("Expected a JSON object", status=400)
+        
+        print("Raw body:", request.body)
+        print("Parsed data:", data)
+        print("Data type:", type(data))
+
+        city = data.get("city")
+        unit = data.get("unit")
+
+        return HttpResponse(
+            f"City: {city}, Unit: {unit}",
+            content_type="text/plain"
+        )
+
+    return HttpResponse("Only POST is allowed", status=405)
+
+def city_weather(request, city):
+    return HttpResponse(
+        f"Showing weather for {city}",
+        content_type="text/plain"
+    )
