@@ -1,7 +1,11 @@
 from django.urls import path
 from . import views
 
+app_name = "weather"
+
 urlpatterns = [
+    path("", views.home, name="Home"),
+    path("aqi/", views.aqi, name="AQI"),
     path("",views.Home, name="Home"),
     path("aqi/",views.AQI, name="AQI"),
     path("save-city/", views.save_city, name="save_city"),
