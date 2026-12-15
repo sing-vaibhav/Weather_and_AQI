@@ -63,3 +63,12 @@ def city_weather(request, city):
         f"Showing weather for {city}",
         content_type="text/plain"
     )
+
+def forecast(request, city, days):
+    print("City type:", type(city))
+    print("Days type:", type(days))
+
+    return HttpResponse(
+        f"Showing {days}-day forecast for {city}",
+        content_type="text/plain"
+    )
