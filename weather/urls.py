@@ -11,7 +11,7 @@ urlpatterns = [
     path("inspect-body/", views.inspect_body, name="inspect_body"),
     path("current-weather/<str:city>/", views.city_weather, name="city_weather"),
     path("forecast/<str:city>/<int:days>/", views.forecast, name="forecast"),
+    path("default-weather/", views.default_weather, name="default_weather"),
 ]
-
 
 
