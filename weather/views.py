@@ -1,7 +1,7 @@
 from django.shortcuts import render
 
 # Create your views here.
-from django.http import HttpResponse
+from django.http import HttpResponse,JsonResponse
 from django.views.decorators.csrf import ensure_csrf_cookie
 import json
 
@@ -59,10 +59,29 @@ def inspect_body(request):
     return HttpResponse("Only POST is allowed", status=405)
 
 def city_weather(request, city):
-    return HttpResponse(
-        f"Showing weather for {city}",
-        content_type="text/plain"
-    )
+    weather_data = {
+        "Mumbai": 28,
+        "Delhi": 22,
+        "Pune": 25
+    }
+
+    city = city.title()
+
+    if city not in weather_data:
+        return JsonResponse({
+            "error": "City not found",
+            "city": city
+        }, status=404)
+
+    response = JsonResponse({
+        "city": city,
+        "temperature": weather_data[city],
+        "unit": "celsius"
+    }, status=200)
+
+    response["X-Weather-Source"] = "Demo"
+
+    return response
 
 def forecast(request, city, days):
     print("City type:", type(city))
