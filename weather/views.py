@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render,redirect
 
 # Create your views here.
 from django.http import HttpResponse,JsonResponse
@@ -91,3 +91,6 @@ def forecast(request, city, days):
         f"Showing {days}-day forecast for {city}",
         content_type="text/plain"
     )
+
+def default_weather(request):
+    return redirect("weather:city_weather", city="Mumbai")
